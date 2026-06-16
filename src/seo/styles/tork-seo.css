@@ -1,0 +1,173 @@
+/* Tork SEO pages — self-contained styles (no framework needed).
+ * Import once (e.g. in src/main.tsx: import "./seo/styles/tork-seo.css").
+ * Override the CSS variables to match the existing Tork brand. Works alongside Tailwind. */
+
+.tork-page {
+  --tork-bg: #0a0a0f;
+  --tork-surface: #14141c;
+  --tork-surface-2: #1c1c28;
+  --tork-text: #e8e8ee;
+  --tork-muted: #a0a0b0;
+  --tork-accent: #ffb300;      /* CTA / highlight — set to your brand color */
+  --tork-accent-text: #0a0a0f;
+  --tork-good: #2ecc71;
+  --tork-bad: #ff6b6b;
+  --tork-border: #2a2a38;
+  --tork-radius: 14px;
+  --tork-maxw: 880px;
+
+  color: var(--tork-text);
+  background: var(--tork-bg);
+  font-family: inherit;
+  line-height: 1.6;
+  padding: 0 20px 96px;
+}
+.tork-page > * { max-width: var(--tork-maxw); margin-left: auto; margin-right: auto; }
+
+.tork-h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.12; font-weight: 800; margin: 0 0 16px; }
+.tork-h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 750; margin: 8px 0 14px; }
+.tork-h3 { font-size: 1.18rem; font-weight: 700; margin: 22px 0 6px; }
+.tork-p  { margin: 0 0 14px; color: var(--tork-text); }
+.tork-subhead { font-size: 1.15rem; color: var(--tork-muted); margin: 0 0 22px; }
+.tork-link { color: var(--tork-accent); text-decoration: underline; text-underline-offset: 3px; }
+.tork-code { background: var(--tork-surface-2); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.tork-ul, .tork-ol { margin: 0 0 16px; padding-left: 22px; }
+.tork-ul li, .tork-ol li { margin: 6px 0; }
+
+/* Hero */
+.tork-hero { padding: 40px 0 8px; }
+.tork-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 6px 0 8px; }
+.tork-risk { font-size: .92rem; color: var(--tork-muted); margin: 6px 0 0; }
+
+/* Buttons */
+.tork-btn {
+  display: inline-block; background: var(--tork-accent); color: var(--tork-accent-text);
+  font-weight: 750; padding: 14px 26px; border-radius: 999px; text-decoration: none;
+  box-shadow: 0 6px 22px rgba(255,179,0,.25); transition: transform .12s ease;
+}
+.tork-btn:hover { transform: translateY(-1px); }
+.tork-btn-secondary {
+  display: inline-block; color: var(--tork-text); border: 1px solid var(--tork-border);
+  padding: 13px 22px; border-radius: 999px; text-decoration: none;
+}
+
+/* Trust bar */
+.tork-trustbar {
+  display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+  padding: 14px 18px; margin: 6px auto 26px; background: var(--tork-surface);
+  border: 1px solid var(--tork-border); border-radius: var(--tork-radius);
+}
+.tork-trustbar-item { font-size: .92rem; color: var(--tork-muted); font-weight: 600; }
+.tork-trustbar-item::before { content: "✓ "; color: var(--tork-accent); }
+
+/* Sections */
+.tork-section { padding: 18px 0; }
+
+/* Answer box (AEO) */
+.tork-answerbox {
+  background: var(--tork-surface); border-left: 4px solid var(--tork-accent);
+  border-radius: var(--tork-radius); padding: 18px 22px; margin: 8px auto 24px;
+}
+.tork-answerbox .tork-p { margin: 0; }
+
+/* Case callout */
+.tork-case {
+  background: linear-gradient(180deg, var(--tork-surface-2), var(--tork-surface));
+  border: 1px solid var(--tork-border); border-radius: var(--tork-radius);
+  padding: 20px 22px; margin: 18px auto;
+}
+
+/* Stat row (reviews track record) */
+.tork-statrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px auto 24px; }
+.tork-stat { background: var(--tork-surface); border: 1px solid var(--tork-border); border-radius: var(--tork-radius); padding: 16px; }
+.tork-stat .tork-p { margin: 0; font-size: .96rem; }
+
+/* Split compare */
+.tork-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px auto 24px; }
+.tork-split-col { border-radius: var(--tork-radius); padding: 18px 20px; border: 1px solid var(--tork-border); }
+.tork-split-bad { background: rgba(255,107,107,.07); border-color: rgba(255,107,107,.3); }
+.tork-split-good { background: rgba(46,204,113,.07); border-color: rgba(46,204,113,.3); }
+
+/* Tables */
+.tork-table-caption { font-weight: 700; margin: 6px 0 10px; }
+.tork-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--tork-radius); }
+.tork-table { width: 100%; border-collapse: collapse; background: var(--tork-surface); min-width: 560px; }
+.tork-table th, .tork-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--tork-border); font-size: .95rem; vertical-align: top; }
+.tork-table th { background: var(--tork-surface-2); font-weight: 700; }
+.tork-table tr:first-child td { font-weight: 600; }
+
+/* CTA band */
+.tork-ctaband {
+  text-align: center; background: linear-gradient(135deg, var(--tork-surface-2), var(--tork-surface));
+  border: 1px solid var(--tork-border); border-radius: var(--tork-radius);
+  padding: 32px 24px; margin: 28px auto;
+}
+.tork-ctaband .tork-btn { margin-top: 6px; }
+
+/* Pricing card */
+.tork-pricecard {
+  background: var(--tork-surface); border: 2px solid var(--tork-accent);
+  border-radius: var(--tork-radius); padding: 28px 26px; margin: 18px auto; text-align: center;
+}
+.tork-price-trial { font-size: 2rem; font-weight: 800; margin: 4px 0; }
+.tork-price-then { color: var(--tork-muted); margin: 0 0 14px; }
+.tork-pricecard .tork-ul { text-align: left; display: inline-block; }
+
+/* Guarantee */
+.tork-guarantee {
+  background: rgba(46,204,113,.07); border: 1px solid rgba(46,204,113,.3);
+  border-radius: var(--tork-radius); padding: 22px 24px; margin: 22px auto;
+}
+
+/* Card grid (alternatives hub) */
+.tork-cardgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px auto; }
+.tork-card { display: flex; flex-direction: column; gap: 6px; background: var(--tork-surface); border: 1px solid var(--tork-border); border-radius: var(--tork-radius); padding: 18px; text-decoration: none; color: var(--tork-text); transition: border-color .12s ease; }
+.tork-card:hover { border-color: var(--tork-accent); }
+.tork-card-title { font-weight: 750; }
+.tork-card-blurb { color: var(--tork-muted); font-size: .92rem; }
+
+/* Ranked list (listicle picks) */
+.tork-ranked { display: flex; flex-direction: column; gap: 14px; margin: 18px auto; }
+.tork-ranked-item { display: flex; gap: 16px; background: var(--tork-surface); border: 1px solid var(--tork-border); border-radius: var(--tork-radius); padding: 18px 20px; }
+.tork-ranked-rank { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 999px; background: var(--tork-accent); color: var(--tork-accent-text); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.tork-ranked-body { flex: 1; }
+.tork-ranked-name { font-size: 1.2rem; font-weight: 750; margin: 2px 0 4px; }
+.tork-ranked-badge { display: inline-block; margin-left: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--tork-accent-text); background: var(--tork-accent); padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+.tork-ranked-tagline { color: var(--tork-text); margin: 0 0 8px; }
+.tork-ranked-meta { color: var(--tork-muted); margin: 2px 0; font-size: .94rem; }
+
+/* FAQ */
+.tork-faq { border-top: 1px solid var(--tork-border); }
+.tork-faq-item { border-bottom: 1px solid var(--tork-border); padding: 6px 0; }
+.tork-faq-q { cursor: pointer; font-weight: 700; padding: 12px 0; list-style: none; }
+.tork-faq-q::-webkit-details-marker { display: none; }
+.tork-faq-q::before { content: "+ "; color: var(--tork-accent); }
+details[open] .tork-faq-q::before { content: "– "; }
+.tork-faq-a { color: var(--tork-muted); padding: 0 0 14px; }
+
+/* Breadcrumb + related */
+.tork-breadcrumb { font-size: .88rem; color: var(--tork-muted); padding: 18px 0 0; }
+.tork-bc-sep { color: var(--tork-border); }
+.tork-related { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 22px 0; border-top: 1px solid var(--tork-border); margin-top: 18px; }
+
+/* Sticky mobile CTA */
+.tork-sticky-cta { display: none; }
+@media (max-width: 760px) {
+  .tork-statrow, .tork-split { grid-template-columns: 1fr; }
+  /* Stacked table on small screens */
+  .tork-table { min-width: 0; }
+  .tork-table thead { display: none; }
+  .tork-table, .tork-table tbody, .tork-table tr, .tork-table td { display: block; width: 100%; }
+  .tork-table tr { border: 1px solid var(--tork-border); border-radius: 10px; margin-bottom: 12px; }
+  .tork-table td { border: none; border-bottom: 1px solid var(--tork-border); padding-left: 44%; position: relative; }
+  .tork-table td:last-child { border-bottom: none; }
+  .tork-table td::before { content: attr(data-label); position: absolute; left: 12px; top: 12px; width: 38%; font-weight: 700; color: var(--tork-muted); }
+
+  .tork-sticky-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10,10,15,.92); backdrop-filter: blur(8px); border-top: 1px solid var(--tork-border);
+    text-align: center;
+  }
+  .tork-sticky-cta .tork-btn { width: 100%; }
+}

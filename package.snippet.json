@@ -1,0 +1,40 @@
+{
+  "_comment": "MERGE these into the app's package.json (don't overwrite). react-router-dom is probably already present — keep the app's existing version if so.",
+  "scripts": {
+    "build": "tsx scripts/build-sitemap.mts && vite build",
+    "postbuild": "react-snap"
+  },
+  "dependencies": {
+    "react-helmet-async": "^2.0.5",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "react-snap": "^1.23.0",
+    "tsx": "^4.19.0"
+  },
+  "reactSnap": {
+    "source": "dist",
+    "minifyHtml": { "collapseWhitespace": false, "removeComments": false },
+    "inlineCss": false,
+    "skipThirdPartyRequests": true,
+    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
+    "include": [
+      "/",
+      "/ai-local-seo-software",
+      "/google-business-profile-optimization-software",
+      "/google-maps-ranking-software",
+      "/pricing",
+      "/reviews",
+      "/alternatives",
+      "/alternatives/merchynt",
+      "/alternatives/jumper-media",
+      "/alternatives/brightlocal",
+      "/alternatives/localo",
+      "/alternatives/whitespark",
+      "/alternatives/birdeye",
+      "/alternatives/podium",
+      "/for",
+      "/best"
+    ]
+  }
+}
