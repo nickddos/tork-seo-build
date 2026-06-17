@@ -16,7 +16,7 @@ export default function BestHub() {
         path="/best"
       />
       <header className="tork-hero">
-        <h1 className="tork-h1">Best Local SEO Software — Rankings &amp; Buyer's Guides</h1>
+        <h1 className="tork-h1">Best Local SEO Software, Ranked by Tork</h1>
         <p className="tork-subhead">
           Independent, honestly-ranked roundups of the best local SEO software — by category and by
           industry. Each guide compares real tools on what actually moves Google Maps and AI-search visibility.

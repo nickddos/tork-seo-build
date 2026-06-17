@@ -16,6 +16,11 @@ function Link({ href, className, children }: { href: string; className?: string;
   return <RouterLink to={href} className={className}>{children}</RouterLink>;
 }
 
+/* Brand guarantee: every hero <h1> must contain the brand "Tork" (hard SEO requirement).
+ * Natural Tork copy is written into each page/template; this is the safety net so NO h1 ever
+ * ships without the brand, even if a future page forgets it. Mirrors SeoHead's title guarantee. */
+export const ensureTork = (s: string) => (/tork/i.test(s) ? s : `${s} | Tork`);
+
 /* ----------------------------- Types ----------------------------- */
 export type Block =
   | { type: "trustBar" }
@@ -106,7 +111,7 @@ function BlockView({ block }: { block: Block }) {
     case "hero":
       return (
         <header className="tork-hero">
-          <h1 className="tork-h1">{block.h1}</h1>
+          <h1 className="tork-h1">{ensureTork(block.h1)}</h1>
           <p className="tork-subhead">{inline(block.subhead, 0)}</p>
           <div className="tork-cta-row">
             <Cta label={block.primaryCta} />

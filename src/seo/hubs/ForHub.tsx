@@ -25,7 +25,7 @@ export default function ForHub() {
         path="/for"
       />
       <header className="tork-hero">
-        <h1 className="tork-h1">Local SEO Software for Your Industry</h1>
+        <h1 className="tork-h1">Tork — Local SEO Software for Your Industry</h1>
         <p className="tork-subhead">
           Tork is Done-With-You AI local SEO tuned to how your specific business gets chosen — on Google
           Maps and in AI search like ChatGPT and Google AI Overviews. Pick your industry below. It's the
